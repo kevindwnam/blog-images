@@ -8,6 +8,8 @@ import sys,re,html,base64,io
 from PIL import Image
 src,title,base,out=sys.argv[1:5];imgdir=sys.argv[5] if len(sys.argv)>5 else '.';E=html.escape
 rep=None
+_m=Image.open(f'{imgdir}/'+re.search(r'!\[\]\(([^)]+)\)',open(src).read())[1])
+if not 1.6<=_m.width/_m.height<=1.95: sys.exit('대표 만평 비율이 16:9가 아닙니다. scripts/cartoon_prompt.txt 지침으로 다시 만드세요')
 def datauri(fn):
     im=Image.open(f'{imgdir}/{fn}').convert('RGB')
     W=345
