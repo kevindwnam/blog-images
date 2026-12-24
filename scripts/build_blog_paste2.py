@@ -1,3 +1,6 @@
+import re as _re, sys as _sys
+if not _re.match(r"\[(대입 정보|고입 정보|학습 정보|교육 정책)\] \S", _sys.argv[2] if len(_sys.argv)>2 else ""):
+    _sys.exit("제목 맨 앞에 [대입 정보]/[고입 정보]/[학습 정보]/[교육 정책] 중 하나가 필요합니다")
 # 강조 표기: **볼드** __밑줄__ ==파란 볼드== ^^크게(19px 볼드)^^ !!노란 형광!!
 # 세 번 복사 버전(① 제목 ② 대표이미지=첫 이미지, 업로드되어 대표 지정 가능 ③ 본문). 대표이미지는 imgdir에서 읽음. 인자: src 제목 기본URL out [imgdir]: python3 build_blog_paste2.py src.txt "제목" 이미지기본URL out.html
 # src 표기는 build_blog_paste.py와 같음. ![](파일)은 기본URL/파일 로 연결(공개 주소여야 네이버가 받아감)
