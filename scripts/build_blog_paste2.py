@@ -12,9 +12,10 @@ _m=Image.open(f'{imgdir}/'+re.search(r'!\[\]\(([^)]+)\)',open(src).read())[1])
 if not 1.6<=_m.width/_m.height<=1.95: sys.exit('대표 만평 비율이 16:9가 아닙니다. scripts/cartoon_prompt.txt 지침으로 다시 만드세요')
 def datauri(fn):
     im=Image.open(f'{imgdir}/{fn}').convert('RGB')
-    W=345
-    im=im.resize((W,round(im.height*W/im.width)),Image.LANCZOS)
-    b=io.BytesIO(); im.save(b,'JPEG',quality=92); return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
+    # 화질 유지: 줄이지 않고, 가로 2배 흰 바탕 가운데에 원본 크기로 얹는다(본문에서는 글 폭 절반으로 보이고, 누르면 원본 화질)
+    if im.width<1200: sys.exit(f'대표 만평 가로가 {im.width}px입니다. Gemini 원본(1200px 이상)을 줄이지 말고 넣으세요')
+    c=Image.new('RGB',(im.width*2,im.height),'white'); c.paste(im,(im.width//2,0)); im=c
+    b=io.BytesIO(); im.save(b,'JPEG',quality=95,subsampling=0); return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 P='<p style="font-style:normal;margin:0;font-size:16px;line-height:1.9;color:#222;">{}</p>';BLANK='<p style="font-style:normal;margin:0;font-size:16px;line-height:1.9;">&nbsp;</p>'
 sent=lambda t:[x for x in re.split(r'(?<=[.?!])\s+(?=\S)',t.strip()) if x]
 def fx(t):
